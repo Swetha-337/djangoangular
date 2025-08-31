@@ -1,0 +1,54 @@
+<div class="container">
+  <h1>student registration</h1>
+  <div class="card p-5">
+  <form>
+    <div>
+      <label for="name" class="formal-label">NAME:</label>
+      <input type="text" name="name" id="name" placeholder="enter your name"
+      class="form-control" [(ngModel)]="name">
+    </div>
+
+    <div>
+      <label for="address" class="formal-label">ADDRESS:</label>
+      <input type="text" name="address" id="address" placeholder="enter your address"
+      class="form-control" [(ngModel)]="address">
+    </div>
+
+      <div>
+      <label for="fee" class="formal-label">FEE:</label>
+      <input type="number" name="fee" id="fee" placeholder="enter your fee"
+      class="form-control" [(ngModel)]="fee">
+    </div>
+     <button type="submit" class="btn btn-warning" (click)="updaterecords()">update</button>&nbsp;
+    <button type="submit" class="btn btn-primary" (click)="saverecords()">save</button>&nbsp;
+  </form>
+</div>
+</div>
+
+
+<div>
+  <div class="container">
+    <table class="table">
+      <thead>
+        <th>name</th>
+      <th>address</th>
+      <th>fee</th>
+      <th>option</th>
+      </thead>
+      <tbody>
+        <tr *ngFor="let studentitem of studentarray">
+          <td>{{studentitem.name}}</td>
+          <td>{{studentitem.address}}</td>
+          <td>{{studentitem.fee}}</td>
+          <td>
+            <button type="button" class="btn btn-danger" (click)="setdelete(studentitem)">delete</button>
+             <button type="button" class="btn btn-success" (click)="setupdate(studentitem)">edit</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<router-outlet></router-outlet>
